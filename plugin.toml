@@ -1,7 +1,7 @@
 id = "kronos-orm.kotlin"
 name = "Kronos ORM for Kotlin"
 version = "0.5.0"
-description = "Trace projected fields to their Kotlin expressions, inspect inferred types and insert Kronos queries using the native Kotlin language server."
+description = "Complete field names, see their types, and jump back to the original Kronos query in OpenIDEA."
 description-file = "description.md"
 icon = "icon.svg"
 authors = ["Kronos ORM"]
