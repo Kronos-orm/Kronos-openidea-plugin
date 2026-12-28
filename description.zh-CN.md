@@ -4,4 +4,4 @@
 
 将光标移到 `row.uid` 的 `uid` 上，使用 **Kronos: Inspect Projected Field** 查看字段类型和来源，或用 **Kronos: Go to Projection Source** 选中投影表达式。输入 `krselect`、`krdto`、`krwhere` 可插入查询模板。
 
-[项目配置](https://github.com/Kronos-orm/Kronos-openidea-plugin/blob/0.5.1/INSTALL.md)
+[项目配置](https://github.com/Kronos-orm/Kronos-openidea-plugin/blob/0.5.0/INSTALL.md)

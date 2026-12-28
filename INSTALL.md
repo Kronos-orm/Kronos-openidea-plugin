@@ -1,7 +1,7 @@
 # Install Kronos ORM for OpenIDEA
 
 1. In OpenIDEA 0.1.63, install **Kotlin Toolchain** by springeye, version 0.1.13.
-2. Download [kronos-orm.kotlin-0.5.1.oiplugin](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.1/kronos-orm.kotlin-0.5.1.oiplugin) and choose **Settings → Plugins → Install Plugin from Disk…**. Allow the editor, project and code semantics permissions.
+2. Download [kronos-orm.kotlin-0.5.0.oiplugin](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-orm.kotlin-0.5.0.oiplugin) and choose **Settings → Plugins → Install Plugin from Disk…**. This local package is unsigned. Review the editor, project and code semantics permissions before confirming.
 3. Open your trusted Kotlin/JVM project with the native Kotlin language server enabled. Wait for the Gradle import to complete.
 
 If you previously selected the external `kronos-openidea` server, restore Kotlin language service selection to **Automatic**. Remove any old linked development copy before installing the package. No launcher or Python setup is required.

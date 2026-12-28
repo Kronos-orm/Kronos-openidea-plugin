@@ -1,6 +1,6 @@
 # Kronos ORM for OpenIDEA
 
-[Download the plugin](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/latest) · [Project setup](INSTALL.md) · [Kronos ORM](https://github.com/Kronos-orm/Kronos-orm)
+[Download the plugin](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-orm.kotlin-0.5.0.oiplugin) · [Project setup](INSTALL.md) · [Kronos ORM](https://github.com/Kronos-orm/Kronos-orm)
 
 OpenIDEA uses the Kotlin language server and the Kronos FIR extension from your Gradle project. The plugin adds source navigation, field inspection and Kotlin query snippets.
 
