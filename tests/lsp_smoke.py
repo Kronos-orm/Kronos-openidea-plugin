@@ -314,7 +314,7 @@ async def run(timeout, suite=smoke, workspace=None):
     command = [sys.executable, '-E', '-s', '-S', '-B', str(ROOT / 'server/main.py')]
     if 'KRONOS_LSP_BIN' in os.environ:
         launcher = Path(os.environ['KRONOS_LSP_BIN'])
-        require(launcher.is_absolute() and launcher.is_file() and launcher.name == 'kronos-openidea',
+        require(launcher.is_absolute() and launcher.is_file() and launcher.name == ('kronos-openidea.exe' if os.name == 'nt' else 'kronos-openidea'),
                 'KRONOS_LSP_BIN must point to the installed kronos-openidea executable')
         command = [str(launcher)]
     server = await asyncio.create_subprocess_exec(

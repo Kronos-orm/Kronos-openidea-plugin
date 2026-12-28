@@ -36,3 +36,55 @@ jobs:
           name: kronos-openidea
           path: dist/
           if-no-files-found: error
+  platform:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: kronos-openidea
+          path: dist
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check the extracted Windows launcher and PowerShell session
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Get-Item dist/kronos-openidea-*.zip
+          $dir = Join-Path $env:RUNNER_TEMP 'OpenIDEA package'
+          $module = New-Item -Type Directory (Join-Path $env:RUNNER_TEMP 'Sample module')
+          Expand-Archive $zip.FullName -DestinationPath $dir
+          Push-Location (Join-Path $dir $zip.BaseName)
+          python -I setup.py $module.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          . .\env.ps1
+          $env:KRONOS_LSP_BIN = (Get-Command kronos-openidea.exe).Source
+          Pop-Location
+          python -I -B tests/lsp_smoke.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B tests/lsp_opt_in.py
+      - name: Check the extracted macOS launcher and shell session
+        if: runner.os == 'macOS'
+        run: |
+          mkdir "$RUNNER_TEMP/Sample module"
+          unzip -q dist/kronos-openidea-*.zip -d "$RUNNER_TEMP/OpenIDEA package"
+          cd "$RUNNER_TEMP/OpenIDEA package"/kronos-openidea-*/
+          python3 -I setup.py "$RUNNER_TEMP/Sample module"
+          source ./env.sh
+          export KRONOS_LSP_BIN="$(command -v kronos-openidea)"
+          cd "$GITHUB_WORKSPACE"
+          python3 -I -B tests/lsp_smoke.py
+          python3 -I -B tests/lsp_opt_in.py

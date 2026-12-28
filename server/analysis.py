@@ -265,7 +265,8 @@ def _compile(work: Path, output: Path, hints: Path, root: Path,
              cancel: threading.Event | None) -> tuple[int, str]:
     """Use one CLI classloader for the two explicit plugins, never a project launcher."""
     home = os.environ.get("JAVA_HOME")
-    java = _absolute("JAVA_HOME", home) / "bin/java" if home else Path("/usr/bin/java")
+    executable = "java.exe" if os.name == "nt" else "java"
+    java = _absolute("JAVA_HOME", home) / "bin" / executable if home else Path("/usr/bin/java")
     if not java.is_file():
         raise RuntimeError("Java not found. Configure JAVA_HOME for the compiler JDK")
     if java.resolve().is_relative_to(root):

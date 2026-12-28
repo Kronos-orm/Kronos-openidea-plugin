@@ -1,16 +1,16 @@
 # Kronos ORM for OpenIDEA
 
-[Download the 0.5.0 preview](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/v0.5.0/kronos-openidea-0.5.0.zip) — [Installation instructions / 中文安装说明](INSTALL.md)
+[Download 0.5.0 for Windows x64, macOS and Linux](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-openidea-0.5.0.zip) — [Installation instructions / 中文安装说明](INSTALL.md)
 
 The ZIP includes the OpenIDEA package, launcher and compiled observer. The source build below is for contributors.
 
-**Experimental · Full editor parity is pending.** This checkout supplies a native language-server contribution and a separate Kotlin FIR observer. The [contract inputs](contracts/README.md) describe the expected JetBrains FIR + KEFS behavior. Compiling the observer, checking those inputs or exchanging LSP messages alone cannot establish editor parity.
+The plugin uses a native language-server contribution and a separate Kotlin FIR observer. The [contract inputs](contracts/README.md) describe the expected JetBrains FIR + KEFS behavior. Compiling the observer, checking those inputs or exchanging LSP messages alone cannot establish editor parity.
 
 OpenIDEA has opened and checked 48 sample files across several local runs. A file check alone does not verify every interaction. The settings case has standalone coverage. See the [native FIR integration design](docs/openidea-native-fir.zh-CN.md) for the host compatibility experiment and remaining acceptance criteria.
 
 ## Host and architecture
 
-Target host **OpenIDEA 0.1.62** on macOS, with plugin API **1.24** or a compatible newer 1.x version. The following references point to the [release source](https://github.com/l0ng-ai/openidea/tree/71464ce92e6713074ac162894e904a314adae50c).
+Target host **OpenIDEA 0.1.62** on Windows x64, macOS and Linux, with plugin API **1.24** or a compatible newer 1.x version. The following references point to the [release source](https://github.com/l0ng-ai/openidea/tree/71464ce92e6713074ac162894e904a314adae50c).
 
 - The [Kotlin definition](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/languages/kotlin.toml#L1-L39) recognizes `.kt` and `.kts`. It prefers JetBrains `kotlin-lsp`, with fwcd and kmp-lsp as alternatives. The Kronos adapter targets Kotlin/JVM module sources. Script evaluation and automatic build import are outside its scope.
 - [Language server contributions](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/docs/en/plugins/guides/language-features.mdx#L376-L400) let a data-only `plugin.toml` append an additional server. The host derives an optional permission to start `kronos-openidea --stdio`. Refusing `process:kronos-openidea` leaves the contribution inactive. The external process runs as your user and can execute Java, including the specified compiler plugins. Grant access only to an executable and artifacts you trust.
@@ -19,9 +19,9 @@ Target host **OpenIDEA 0.1.62** on macOS, with plugin API **1.24** or a compatib
 
 ## Projection opt-in actions
 
-On a duplicate projected label or a shadowed ORDER BY property, prefer an explicit alias. If the overlap is intentional, request context actions on the reported token (Option+Enter on macOS). The development server offers an explicit opt-in for an enclosing named function or class and preserves other Kotlin actions. It extends ordinary positional opt-in lists. It leaves complex annotations untouched. Protocol tests cover OI-005 and OI-032. The interactive menu still needs host verification.
+On a duplicate projected label or a shadowed ORDER BY property, prefer an explicit alias. If the overlap is intentional, request context actions on the reported token (Option+Enter on macOS). The server offers an explicit opt-in for an enclosing named function or class and preserves other Kotlin actions. It extends ordinary positional opt-in lists. It leaves complex annotations untouched. Protocol tests cover OI-005 and OI-032. The interactive menu still needs host verification.
 
-## Configure one trusted module
+## Build from source on macOS or Linux
 
 Use JDK 21 with `java` and `jar`, Bash, and Python 3.10 or newer. Run the following from this checkout, replacing the paths with existing trusted files. Classpaths are colon-separated absolute paths on macOS. Supply the full compiler runtime dependency set, including the standard library. The module classpath must match the project, including its compiled dependencies. Expand classpaths explicitly and keep the observer output outside the installation prefix.
 
@@ -37,7 +37,7 @@ bash scripts/build-observer.sh
 
 The build checks the compiler version, compiles `observer/src/main/kotlin` with context parameters and includes the registrar in `META-INF/services`. Choose a new output file for each build. The script refuses to replace an existing JAR. Neither this build nor the installer invokes the target project's Gradle wrapper, Maven, or project scripts.
 
-## Install and authorize
+## Install a source build on macOS or Linux
 
 1. Choose an unused directory with an existing parent. Keep it outside the workspace. The installer copies the launcher, server Python sources, manifest and license and writes a file inventory. It leaves the IDE settings, plugin registry, grants and shell profiles untouched.
 

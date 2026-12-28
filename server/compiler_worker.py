@@ -2,7 +2,7 @@
 import atexit
 import os
 from pathlib import Path
-import select
+import queue
 import struct
 import subprocess
 import tempfile
@@ -18,6 +18,7 @@ class CompilerWorker:
         self.process = None
         self.home = None
         self.signature = None
+        self.replies = None
 
     def close(self):
         process, self.process = self.process, None
@@ -33,6 +34,15 @@ class CompilerWorker:
             self.home.cleanup()
             self.home = None
 
+    @staticmethod
+    def read_replies(pipe, replies):
+        """Windows select() accepts sockets only. Isolate each worker's reply stream."""
+        try:
+            while result := pipe.read(1):
+                replies.put(result)
+        finally:
+            replies.put(b"")
+
     def start(self, java, compiler_cp):
         """Never import environment overrides or execute build scripts from the module."""
         signature = (java, compiler_cp)
@@ -46,8 +56,15 @@ class CompilerWorker:
                 "-Dkotlin.colors.enabled=false", "-classpath", compiler_cp,
                 "com.kotlinorm.openidea.observer.SnapshotCompiler", "--worker"]
         env = dict(HOME=home, TMPDIR=home, LANG="C.UTF-8", PATH="/usr/bin:/bin")
+        if os.name == "nt":
+            windows = os.environ["SystemRoot"]
+            env.update(SystemRoot=windows, TEMP=home, TMP=home, USERPROFILE=home,
+                       PATH=os.pathsep.join([str(java.parent), str(Path(windows) / "System32")]))
         self.process = subprocess.Popen(args, cwd=home, env=env, stdin=subprocess.PIPE,
                                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
+        self.replies = queue.SimpleQueue()
+        threading.Thread(target=self.read_replies, args=(self.process.stdout, self.replies),
+                         name="kronos-compiler-replies", daemon=True).start()
         self.signature = signature
 
     def compile(self, java, compiler_cp, work, options, check_cancel, timeout, limit):
@@ -74,14 +91,16 @@ class CompilerWorker:
                         path = work / file
                         if path.exists() and path.stat().st_size > limit:
                             raise RuntimeError("Kotlin compiler output exceeds size limit")
-                    if select.select([child.stdout], [], [], 0.05)[0]:
-                        result = child.stdout.read(1)
-                        if not result:
-                            raise RuntimeError("Compiler worker exited unexpectedly")
-                        if result[0] > 1:
-                            self.close()
-                        return result[0]
-                    check_cancel()
+                    try:
+                        result = self.replies.get(timeout=0.05)
+                    except queue.Empty:
+                        check_cancel()
+                        continue
+                    if not result:
+                        raise RuntimeError("Compiler worker exited unexpectedly")
+                    if result[0] > 1:
+                        self.close()
+                    return result[0]
             except BaseException:
                 self.close()
                 raise

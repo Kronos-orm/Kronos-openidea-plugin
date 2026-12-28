@@ -16,13 +16,17 @@ mkdir "$work/module"
 python3 -I "$root/setup.py" "$work/module"
 source "$root/env.sh"
 bash scripts/check-server.sh
+# The Windows package needs a native executable for the host's process grant.
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" \
+    -o "$root/bin/kronos-openidea.exe" bin/launcher_windows.go
+cp "$(go env GOROOT)/LICENSE" "$root/GO-LICENSE"
 (
     cd "$root/plugin"
     zip -qX "$root/$package" plugin.toml LICENSE icon.svg description.md description.zh-CN.md
 )
 (
     cd "$work"
-    zip -qX "$dist/$name.zip" "$name"/{INSTALL.md,setup.py,runtime.lock,observer.jar,bin/kronos-openidea,server/*.py,plugin/*,"$package"}
+    zip -qX "$dist/$name.zip" "$name"/{INSTALL.md,setup.py,runtime.lock,observer.jar,GO-LICENSE,bin/kronos-openidea*,server/*.py,plugin/*,"$package"}
 )
 # Exercise the extracted bundle including its executable bit, environment and JAR.
 mkdir "$work/extracted"
