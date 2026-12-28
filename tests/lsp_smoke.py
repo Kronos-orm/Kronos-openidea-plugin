@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
@@ -310,6 +311,14 @@ def isolated_workspace(workspace):
 async def run(timeout, suite=smoke, workspace=None):
     """Initialize a real child process, require a clean shutdown and clean up on failure."""
     workspace = isolated_workspace(workspace)
+    with TemporaryDirectory(prefix="oi-test-") as scratch:
+        env = dict(os.environ, KRONOS_PROJECT_ROOT=str(workspace), TMPDIR=scratch, TMP=scratch, TEMP=scratch)
+        await run_session(timeout, suite, workspace, env)
+        require(not any(Path(scratch).glob("kronos-worker-*")), "JVM working directory left after exit")
+
+
+async def run_session(timeout, suite, workspace, env):
+    """Run the installed language server with a private temporary directory."""
     inputs = Inputs()
     command = [sys.executable, '-E', '-s', '-S', '-B', str(ROOT / 'server/main.py')]
     if 'KRONOS_LSP_BIN' in os.environ:
@@ -319,7 +328,7 @@ async def run(timeout, suite=smoke, workspace=None):
         command = [str(launcher)]
     server = await asyncio.create_subprocess_exec(
         *command, '--stdio', cwd=str(ROOT),
-        env=dict(os.environ, KRONOS_PROJECT_ROOT=str(workspace)),
+        env=env,
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE)
     client = Client(server, timeout)
     try:

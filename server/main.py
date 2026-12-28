@@ -11,6 +11,7 @@ import sys
 import threading
 
 from analysis import analyze, _module
+from compiler_worker import worker
 from opt_in import actions
 from lsp_documents import Document, local_path, number, project_file
 from lsp_features import Views, diagnostics, locate, respond
@@ -419,8 +420,13 @@ class Server:
             with self.lock:
                 self.invalidate()
             self.compiler.shutdown(wait=True, cancel_futures=True)
-            if self.kotlin:
-                self.kotlin.close()
+            # Windows locks the JVM working directory until the child actually exits.
+            # Shut it down before Python finalizes TemporaryDirectory objects.
+            try:
+                worker.close()
+            finally:
+                if self.kotlin:
+                    self.kotlin.close()
         return 0 if self.stopped else 1
 
 
