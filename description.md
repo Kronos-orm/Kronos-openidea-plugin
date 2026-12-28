@@ -1,8 +1,11 @@
 # Kronos ORM
 
-OpenIDEA suggests the fields returned by your Kronos queries. Even when a field has been renamed, you can follow it back to the original query.
+Kronos is an open-source database framework for Kotlin. Use familiar Kotlin syntax to query data, join tables and update records. Kronos supports MySQL, PostgreSQL, SQLite and other databases.
 
-- **Autocomplete** shows available field names and aliases as you type.
-- **Hover** over a field to see its type.
-- **Jump to source** to see where a field was selected or calculated.
-- **Query templates** give you a starting point for common queries.
+## Using Kronos in OpenIDEA
+
+- **Field completion** suggests the names and aliases available in your query results.
+- **Type hints** show a field’s type and whether it can be null when you hover over it.
+- **Source navigation** takes you from a field back to the query that selected, named or calculated it.
+- **Error highlighting** flags references that still use a field’s old name after you rename it.
+- **Query templates** help you select fields and filter results without starting from scratch.
