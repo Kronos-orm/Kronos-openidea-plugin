@@ -1,11 +1,7 @@
-## 在 Kotlin 编辑器里查看 Kronos ORM 投影
+# Kronos ORM for Kotlin
 
-用 `select` 定义字段别名后，可以补全属性、查看推断类型并跳转到生成的声明。例如，写下 `it.id.alias("uid")` 后，在 `row.uid` 上打开快速文档，即可查看属性的类型和可空性。
+项目使用 Kotlin 2.5.0 和 Kronos Gradle 插件 0.5.1-SNAPSHOT。在 OpenIDEA 中导入受信任的 Kotlin/JVM 工程，保持原生 Kotlin 语言服务开启。
 
-Kronos FIR 在编辑器中标出聚合嵌套、窗口函数和标量子查询的用法错误。普通 Kotlin 代码仍由 Kotlin LSP 提供支持。
+将光标移到 `row.uid` 的 `uid` 上，使用 **Kronos: Inspect Projected Field** 查看字段类型和来源，或用 **Kronos: Go to Projection Source** 选中投影表达式。输入 `krselect`、`krdto`、`krwhere` 可插入查询模板。
 
-### 配置
-
-需要 OpenIDEA 0.1.63 或更高版本。请先在 **设置 → 插件** 安装并启用 **Kotlin Toolchain 0.1.13**（`springeye.kotlin-toolchain`），版本须完全匹配。
-
-下载 [0.5.0 安装包](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-openidea-0.5.0.zip)，为受信任的 Kotlin 2.5.0 模块运行一次 `setup.py`，在 **设置 → 插件 → 权限** 中选择并授权随包提供的启动器。打开 Kotlin 文件时，OpenIDEA 会自动启动服务。
+[项目配置](https://github.com/Kronos-orm/Kronos-openidea-plugin/blob/0.5.1/INSTALL.md)

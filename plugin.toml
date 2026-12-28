@@ -1,7 +1,7 @@
 id = "kronos-orm.kotlin"
 name = "Kronos ORM for Kotlin"
-version = "0.5.0"
-description = "Kronos ORM projection completion, inferred Kotlin types, declaration navigation and SQL diagnostics."
+version = "0.5.1"
+description = "Trace projected fields to their Kotlin expressions, inspect inferred types and insert Kronos queries using the native Kotlin language server."
 description-file = "description.md"
 icon = "icon.svg"
 authors = ["Kronos ORM"]
@@ -9,16 +9,28 @@ categories = ["frameworks"]
 license = "Apache-2.0"
 homepage = "https://github.com/Kronos-orm/Kronos-openidea-plugin"
 engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
 
 [[depends]]
 id = "springeye.kotlin-toolchain"
 version = "=0.1.13"
 optional = false
 
-[[contributes.languageServers]]
-name = "kronos-openidea"
-languages = ["kotlin"]
-command = "kronos-openidea"
-args = ["--stdio"]
-root-markers = ["settings.gradle.kts", "settings.gradle", "build.gradle.kts", "build.gradle", "pom.xml"]
-install-hint = "Run setup.py once from the Kronos 0.5.0 ZIP, then select its launcher in Settings → Plugins → Permissions."
+[capabilities]
+required = ["editor.read", "code.semantics", "project.read"]
+
+[[contributes.commands]]
+id = "kronos.source"
+title = "Kronos: Go to Projection Source"
+category = "Kronos ORM"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "kronos.inspect"
+title = "Kronos: Inspect Projected Field"
+category = "Kronos ORM"
+when = "editorFocus"
+
+[[contributes.snippets]]
+language = "kotlin"
+path = "snippets/kronos.json"

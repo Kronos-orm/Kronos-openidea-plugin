@@ -1,7 +1,7 @@
 name: Verify and package OpenIDEA
 on:
   push:
-    branches: [main, codex/kronos-fir-openidea]
+    branches: [main, codex/openidea-native-fir-051]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -16,18 +16,21 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: Kronos-orm/Kronos-orm
-          ref: d36deb6f0ea6163c6bab437f3007cc83c50fe05a # v0.5.0
+          repository: l0ng-ai/openidea
+          ref: 7e204e15aed6c2305d36e565c8133a2b03639484 # v0.1.63
           path: upstream
           persist-credentials: false
           sparse-checkout: |
-            kronos-testing/ide
-            scripts
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Check the OpenIDEA manifest with the 0.1.63 SDK
+            sdk/rust/openidea-plugin
+            wit
+      - name: Test native Kotlin integration and build the portable component
+        run: |
+          rustup target add wasm32-wasip2
+          cargo test --locked
+          cargo build --release --locked --target wasm32-wasip2
+          mkdir dist
+          cp target/wasm32-wasip2/release/kronos_openidea.wasm dist/plugin.wasm
+      - name: Validate the installable package with OpenIDEA 0.1.63
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,66 +39,10 @@ jobs:
           echo 'f233800d86c15d880c111f4fc8b439993efdc8de7a8636891afcc91313b11f7f  openidea-plugin-linux-x86_64.gz' | sha256sum -c -
           gzip -dc openidea-plugin-linux-x86_64.gz > openidea-plugin
           chmod +x openidea-plugin
-          python3 -I -B "$GITHUB_WORKSPACE/scripts/install.py" install --prefix "$RUNNER_TEMP/check"
-          ./openidea-plugin check "$RUNNER_TEMP/check/plugin"
-      - name: Verify contracts, build observer and check installed and extracted launchers
-        run: bash scripts/package.sh
-        env:
-          KRONOS_MAIN_ROOT: ${{ github.workspace }}/upstream
+          ./openidea-plugin check "$GITHUB_WORKSPACE"
+          ./openidea-plugin pack "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/kronos.oiplugin"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kronos-openidea
-          path: dist/
+          path: ${{ runner.temp }}/kronos.oiplugin
           if-no-files-found: error
-  platform:
-    needs: package
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-26, windows-2025]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: kronos-openidea
-          path: dist
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        with:
-          python-version: '3.12'
-      - name: Check the Windows launcher without a shell environment and with PowerShell
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $zip = Get-Item dist/kronos-openidea-*.zip
-          $dir = Join-Path $env:RUNNER_TEMP 'OpenIDEA package'
-          $module = New-Item -Type Directory (Join-Path $env:RUNNER_TEMP 'Sample module')
-          Expand-Archive $zip.FullName -DestinationPath $dir
-          Push-Location (Join-Path $dir $zip.BaseName)
-          python -I setup.py $module.FullName
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          . .\env.ps1
-          $env:KRONOS_LSP_BIN = (Get-Command kronos-openidea.exe).Source
-          Pop-Location
-          python -I -B tests/lsp_smoke.py --gui
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -I -B tests/lsp_opt_in.py
-      - name: Check the macOS launcher with and without shell settings
-        if: runner.os == 'macOS'
-        run: |
-          mkdir "$RUNNER_TEMP/Sample module"
-          unzip -q dist/kronos-openidea-*.zip -d "$RUNNER_TEMP/OpenIDEA package"
-          cd "$RUNNER_TEMP/OpenIDEA package"/kronos-openidea-*/
-          python3 -I setup.py "$RUNNER_TEMP/Sample module"
-          source ./env.sh
-          export KRONOS_LSP_BIN="$(command -v kronos-openidea)"
-          cd "$GITHUB_WORKSPACE"
-          python3 -I -B tests/lsp_smoke.py --gui
-          python3 -I -B tests/lsp_opt_in.py

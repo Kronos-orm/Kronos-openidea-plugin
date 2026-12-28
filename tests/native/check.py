@@ -62,8 +62,14 @@ def validate(data, control=False):
                 f'Hover {name} must contain {expected}')
         require(points_at_source(data.get(name + '.definition'), name),
                 f'{name} must navigate to its own source')
-    require(points_at_source(data.get('use.typeDefinition'), 'select'),
-            'The projection type must navigate to its select expression')
+    # The generated class has a read-only Kotlin source of its own. Only the
+    # member definitions point back to expressions in the original selection.
+    definitions = data.get('use.typeDefinition') or []
+    target = definitions[0] if isinstance(definitions, list) and len(definitions) == 1 else {}
+    uri = urlparse(target.get('targetUri') or target.get('uri') or '')
+    span = target.get('targetSelectionRange') or target.get('range') or {}
+    require(row and uri.scheme == 'file' and uri.path.endswith(row.group(1) + '.kt')
+            and span.get('start') != span.get('end'), 'Missing generated projection declaration')
     completion = data.get('completion') or []
     items = completion.get('items', []) if isinstance(completion, dict) else completion
     fields = {item['label'] for item in items}

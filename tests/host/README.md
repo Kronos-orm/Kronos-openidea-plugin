@@ -1,6 +1,6 @@
-# OpenIDEA 0.1.62 desktop acceptance on macOS
+# OpenIDEA 0.1.63 desktop acceptance on macOS
 
-The suite starts **unverified**. Each stable ID in [the manifest](../../contracts/manifest.json) needs its own visible editor result and execution trace. Run the suite again when the manifest, installed server, compiler, observer or host changes. A successful LSP smoke or evidence check alone cannot establish desktop parity.
+The suite starts **unverified**. Each stable ID in [the manifest](../../contracts/manifest.json) needs its own visible editor result and execution trace. Run the suite again when the manifest, installed component, Kotlin server, compiler or host changes. A successful LSP smoke or evidence check alone cannot establish desktop parity.
 
 ## What the host can automate
 
@@ -10,13 +10,13 @@ The [Playwright setup](https://github.com/l0ng-ai/openidea/blob/71464ce/playwrig
 
 ## Prepare an isolated run
 
-1. Follow the [installation guide](../../README.md). Use a disposable, trusted Kotlin/JVM module with the matching Kronos dependencies, compiler plugin and language settings. Keep ordinary Kotlin support enabled. Record the macOS and JDK builds, both repository revisions, compiler classpath and module classpath digests, configured provider names and versions. Verify the host About panel, loaded plugin manifest, resolved launcher and actual JVM class origins. Preserve process approval, startup and provider logs with timestamps. If identity or provider attribution is unavailable, leave the result pending.
-2. Run from the plugin checkout with Python 3.10+. Set `RUN` to a **new** private directory outside the project. Set `KOTLIN_COMPILER_JAR` to the compiler JAR actually used. Use the installed prefix from the guide. Keep these shell variables for the final check.
+1. Follow the [installation guide](../../README.md). Use a disposable, trusted Kotlin/JVM module with the matching Kronos dependencies, compiler plugin and language settings. Keep ordinary Kotlin support enabled. Record the macOS and JDK builds, both repository revisions, compiler classpath and module classpath digests, configured provider names and versions. Verify the host About panel, loaded plugin manifest, native Kotlin LSP build and actual JVM class origins. Preserve process approval, startup and provider logs with timestamps. If identity or provider attribution is unavailable, leave the result pending.
+2. Run from the plugin checkout with Python 3.10+. Set `RUN` to a **new** private directory outside the project. Set `KOTLIN_COMPILER_JAR` to the compiler JAR actually used. Set KRONOS_PREFIX to the installed package directory and KRONOS_PLUGIN_JAR to the project compiler plugin JAR. Keep these shell variables for the final check.
 
 ```bash
 python3 scripts/sync_contracts.py --check
 artifacts=(--package "$KRONOS_PREFIX" --compiler "$KOTLIN_COMPILER_JAR"
-           --plugin "$KRONOS_PLUGIN_JAR" --observer "$KRONOS_OBSERVER_JAR")
+           --plugin "$KRONOS_PLUGIN_JAR")
 python3 tests/host/acceptance.py prepare "$RUN" "${artifacts[@]}"
 ```
 

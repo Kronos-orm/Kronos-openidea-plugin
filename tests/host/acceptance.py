@@ -80,19 +80,12 @@ def cases():
 
 
 def identity(args):
-    """Bind the staged launcher and every server module as well as the three JARs."""
-    receipt = inside(args.package, ".kronos-openidea.json")
-    files = read(receipt)
-    require({"plugin/plugin.toml", "bin/kronos-openidea", "server/main.py"} <= files.keys(),
-            "Incomplete installation")
-    for path, expected in files.items():
-        require(digest(inside(args.package, path)) == expected, path)
-    require(all(p.relative_to(args.package).as_posix() in files
-                for p in (args.package / "server").rglob("*.py")), "Untracked server module")
-    return {"host": "OpenIDEA", "version": "0.1.62", "kotlin": "2.5.0",
+    """Bind the installed WebAssembly component and native compiler classpath."""
+    return {"host": "OpenIDEA", "version": "0.1.63", "kotlin": "2.5.0",
             "pluginId": "kronos-orm.kotlin", "manifestSha256": digest(MANIFEST),
-            "package": digest(receipt), "artifacts": {name: digest(getattr(args, name))
-                          for name in ("compiler", "plugin", "observer")}}
+            "package": digest(inside(args.package, "plugin.toml")),
+            "component": digest(inside(args.package, "dist/plugin.wasm")),
+            "artifacts": {name: digest(getattr(args, name)) for name in ("compiler", "plugin")}}
 
 
 def prepare(args, suite):
@@ -196,7 +189,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("prepare", "check"))
     parser.add_argument("run", type=Path)
-    for artifact in ("package", "compiler", "plugin", "observer"):
+    for artifact in ("package", "compiler", "plugin"):
         parser.add_argument("--" + artifact, required=True, type=Path)
     options = parser.parse_args()
     (prepare if options.mode == "prepare" else check)(options, cases())

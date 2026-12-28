@@ -1,0 +1,17 @@
+{
+  "Kronos named projection": {
+    "prefix": "krselect",
+    "body": "${1:Person}().select { [it.${2:id}.alias(\"${3:uid}\"), it.${4:name}] }.toList()$0",
+    "description": "Select fields with a typed alias"
+  },
+  "Kronos constructor projection": {
+    "prefix": "krdto",
+    "body": "${1:Person}().select { ${2:Summary}(it.${3:id}, it.${4:name}) }.toList()$0",
+    "description": "Project into a Kotlin constructor"
+  },
+  "Kronos filtered query": {
+    "prefix": "krwhere",
+    "body": "${1:Person}().select().where { it.${2:id} == ${3:id} }.firstOrNull()$0",
+    "description": "Read the first matching entity or null"
+  }
+}
