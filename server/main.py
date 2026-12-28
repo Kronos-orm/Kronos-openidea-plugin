@@ -430,8 +430,27 @@ class Server:
         return 0 if self.stopped else 1
 
 
+def configure_launcher():
+    """Use a complete explicit session or the installation's single module, never mix them."""
+    required = {"KRONOS_PROJECT_ROOT", "KRONOS_COMPILER_CP", "KRONOS_PROJECT_CP",
+                "KRONOS_PLUGIN_JAR", "KRONOS_OBSERVER_JAR"}
+    if required.intersection(os.environ):
+        if not all(os.environ.get(key) for key in required):
+            raise SystemExit("Incomplete Kronos environment. Load all settings or clear them.")
+        return
+    config = Path(__file__).resolve().parents[1] / "launcher.json"
+    if config.is_symlink() or not config.is_file():
+        raise SystemExit("Run setup.py for a trusted module before starting Kronos.")
+    settings = json.loads(config.read_text(encoding="utf-8"))
+    if not isinstance(settings, dict) or settings.keys() != required | {"JAVA_HOME"} or not all(
+            isinstance(value, str) and value for value in settings.values()):
+        raise SystemExit("Invalid launcher.json. Run setup.py again.")
+    os.environ.update(settings)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stdio", action="store_true", required=True)
     parser.parse_args()
+    configure_launcher()
     sys.exit(Server().run())

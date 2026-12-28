@@ -2,7 +2,9 @@
 
 [Download 0.5.0 for Windows x64, macOS and Linux](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-openidea-0.5.0.zip) — [Installation instructions / 中文安装说明](INSTALL.md)
 
-The ZIP includes the OpenIDEA package, launcher and compiled observer. The source build below is for contributors.
+Install and enable [Kotlin Toolchain 0.1.13](https://github.com/springeye/kotlin-toolchain/releases/tag/v0.1.13) (`springeye.kotlin-toolchain`) in OpenIDEA 0.1.63 or later. Kronos requires this exact plugin version. A missing, disabled or different version blocks activation. The Kotlin compiler version for your module is **2.5.0**.
+
+Run `setup.py` once from the release ZIP and approve the bundled launcher for your module in **Settings → Plugins**. OpenIDEA starts it when you open a Kotlin file. You can launch the IDE normally on subsequent visits. The source build below is for contributors.
 
 The plugin uses a native language-server contribution and a separate Kotlin FIR observer. The [contract inputs](contracts/README.md) describe the expected JetBrains FIR + KEFS behavior. Compiling the observer, checking those inputs or exchanging LSP messages alone cannot establish editor parity.
 
@@ -10,11 +12,11 @@ OpenIDEA has opened and checked 48 sample files across several local runs. A fil
 
 ## Host and architecture
 
-Target host **OpenIDEA 0.1.62** on Windows x64, macOS and Linux, with plugin API **1.24** or a compatible newer 1.x version. The following references point to the [release source](https://github.com/l0ng-ai/openidea/tree/71464ce92e6713074ac162894e904a314adae50c).
+Target host **OpenIDEA 0.1.63** on Windows x64, macOS and Linux, with plugin API **1.26** or a compatible newer 1.x version. The following references point to the [release source](https://github.com/l0ng-ai/openidea/tree/7e204e15aed6c2305d36e565c8133a2b03639484).
 
-- The [Kotlin definition](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/languages/kotlin.toml#L1-L39) recognizes `.kt` and `.kts`. It prefers JetBrains `kotlin-lsp`, with fwcd and kmp-lsp as alternatives. The Kronos adapter targets Kotlin/JVM module sources. Script evaluation and automatic build import are outside its scope.
-- [Language server contributions](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/docs/en/plugins/guides/language-features.mdx#L376-L400) let a data-only `plugin.toml` append an additional server. The host derives an optional permission to start `kronos-openidea --stdio`. Refusing `process:kronos-openidea` leaves the contribution inactive. The external process runs as your user and can execute Java, including the specified compiler plugins. Grant access only to an executable and artifacts you trust.
-- The host gives its own server precedence on name collisions. This plugin has a distinct name. It cannot inject KEFS into an existing Kotlin server or remove that server's diagnostics. The [host's Kotlin selection](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/docs/en/languages/java.mdx#L13-L17) can be project specific. Check which servers actually start. Verify completion, navigation, hover and overlapping diagnostics in the editor before relying on the combination.
+- The [Kotlin definition](https://github.com/l0ng-ai/openidea/blob/7e204e15aed6c2305d36e565c8133a2b03639484/languages/kotlin.toml#L1-L39) recognizes `.kt` and `.kts`. It prefers JetBrains `kotlin-lsp`, with fwcd and kmp-lsp as alternatives. The Kronos adapter targets Kotlin/JVM module sources. Script evaluation and automatic build import are outside its scope.
+- [Language server contributions](https://github.com/l0ng-ai/openidea/blob/7e204e15aed6c2305d36e565c8133a2b03639484/docs/en/plugins/guides/language-features.mdx#L376-L400) let a data-only `plugin.toml` append an additional server. The host derives an optional permission to start `kronos-openidea --stdio`. Refusing `process:kronos-openidea` leaves the contribution inactive. The external process runs as your user and can execute Java, including the specified compiler plugins. Grant access only to an executable and artifacts you trust.
+- The host gives its own server precedence on name collisions. This plugin has a distinct name. It cannot inject KEFS into an existing Kotlin server or remove that server's diagnostics. The [host's Kotlin selection](https://github.com/l0ng-ai/openidea/blob/7e204e15aed6c2305d36e565c8133a2b03639484/docs/en/languages/java.mdx#L13-L17) can be project specific. Check which servers actually start. Verify completion, navigation, hover and overlapping diagnostics in the editor before relying on the combination.
 - The first installed JetBrains Kotlin LSP distribution inspected for this target was 271.4960.0. Its Kotlin analysis API JAR reported compiler version `2.5.20-dev-6958`. The separate observer uses a matched **Kotlin 2.5.0** compiler and Kronos plugin. It does not load into that LSP process.
 
 ## Projection opt-in actions
@@ -48,7 +50,7 @@ The build checks the compiler version, compiles `observer/src/main/kotlin` with 
    ```
 
 2. Fully quit OpenIDEA. Start it with the configured environment and a trusted PATH that includes the installed launcher and Python 3.10+. A running GUI instance may retain an earlier environment. For a local macOS installation, launch from the configured terminal with `/Applications/OpenIDEA.app/Contents/MacOS/openidea`. Keep these variables scoped to your intended session.
-3. Under **Settings → Plugins**, use **Install Plugin from Package File…** and select `$KRONOS_PREFIX/plugin/plugin.toml`. Review the unsigned local package and authorize only the expected launcher path. The [packaging guide](https://github.com/l0ng-ai/openidea/blob/71464ce92e6713074ac162894e904a314adae50c/docs/en/plugins/publishing/packaging.mdx) describes installation from disk.
+3. Under **Settings → Plugins**, use **Install Plugin from Package File…** and select `$KRONOS_PREFIX/plugin/plugin.toml`. Review the unsigned local package and authorize only the expected launcher path. The [packaging guide](https://github.com/l0ng-ai/openidea/blob/7e204e15aed6c2305d36e565c8133a2b03639484/docs/en/plugins/publishing/packaging.mdx) describes installation from disk.
 4. Open the configured module. Under **Settings → Languages & Frameworks → Language Servers**, check the Kotlin selection and the `kronos-openidea` status. Use one of the two launch modes below.
 5. If the server fails to start, choose the absolute launcher under **Settings → Plugins → Kronos ORM for Kotlin → Permissions** for this project, then check process approval, executable resolution and the five `KRONOS_*` inputs in the IDE process. The launcher refuses missing inputs. It communicates over standard input and output. Never paste compiler logs into its protocol stream. After changing module or classpath, restart with that module's environment.
 

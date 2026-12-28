@@ -27,6 +27,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Check the OpenIDEA manifest with the 0.1.63 SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release download v0.1.63 -R l0ng-ai/openidea -p openidea-plugin-linux-x86_64.gz
+          echo 'f233800d86c15d880c111f4fc8b439993efdc8de7a8636891afcc91313b11f7f  openidea-plugin-linux-x86_64.gz' | sha256sum -c -
+          gzip -dc openidea-plugin-linux-x86_64.gz > openidea-plugin
+          chmod +x openidea-plugin
+          python3 -I -B "$GITHUB_WORKSPACE/scripts/install.py" install --prefix "$RUNNER_TEMP/check"
+          ./openidea-plugin check "$RUNNER_TEMP/check/plugin"
       - name: Verify contracts, build observer and check installed and extracted launchers
         run: bash scripts/package.sh
         env:
@@ -59,7 +70,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - name: Check the extracted Windows launcher and PowerShell session
+      - name: Check the Windows launcher without a shell environment and with PowerShell
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -73,10 +84,10 @@ jobs:
           . .\env.ps1
           $env:KRONOS_LSP_BIN = (Get-Command kronos-openidea.exe).Source
           Pop-Location
-          python -I -B tests/lsp_smoke.py
+          python -I -B tests/lsp_smoke.py --gui
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -I -B tests/lsp_opt_in.py
-      - name: Check the extracted macOS launcher and shell session
+      - name: Check the macOS launcher with and without shell settings
         if: runner.os == 'macOS'
         run: |
           mkdir "$RUNNER_TEMP/Sample module"
@@ -86,5 +97,5 @@ jobs:
           source ./env.sh
           export KRONOS_LSP_BIN="$(command -v kronos-openidea)"
           cd "$GITHUB_WORKSPACE"
-          python3 -I -B tests/lsp_smoke.py
+          python3 -I -B tests/lsp_smoke.py --gui
           python3 -I -B tests/lsp_opt_in.py

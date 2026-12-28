@@ -308,11 +308,14 @@ def isolated_workspace(workspace):
     return child.resolve()
 
 
-async def run(timeout, suite=smoke, workspace=None):
+async def run(timeout, suite=smoke, workspace=None, *, gui=False):
     """Initialize a real child process, require a clean shutdown and clean up on failure."""
     workspace = isolated_workspace(workspace)
     with TemporaryDirectory(prefix="oi-test-") as scratch:
         env = dict(os.environ, KRONOS_PROJECT_ROOT=str(workspace), TMPDIR=scratch, TMP=scratch, TEMP=scratch)
+        if gui:
+            require('KRONOS_LSP_BIN' in env, 'GUI launch requires an installed executable')
+            env = {key: value for key, value in env.items() if not key.startswith('KRONOS_') and key != 'JAVA_HOME'}
         await run_session(timeout, suite, workspace, env)
         require(not any(Path(scratch).glob("kronos-worker-*")), "JVM working directory left after exit")
 
@@ -358,7 +361,8 @@ async def run_session(timeout, suite, workspace, env):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=int, default=120, help='Seconds per LSP response or diagnostics update')
+    parser.add_argument('--gui', action='store_true', help='Launch without shell-provided module or JDK settings')
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error('--timeout must be positive')
-    asyncio.run(run(args.timeout))
+    asyncio.run(run(args.timeout, gui=args.gui))

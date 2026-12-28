@@ -6,4 +6,6 @@ Kronos FIR reports SQL diagnostics for aggregate nesting, window functions and s
 
 ### Setup
 
-Install the **0.5.0** launcher and configure a trusted Kotlin 2.5.0 module with the matching Kronos compiler plugin. Grant **process:kronos-openidea** and select the launcher executable under **Settings → Plugins**. Check that **kronos-openidea** is running in the language server menu.
+Requires OpenIDEA 0.1.63+ and **Kotlin Toolchain 0.1.13** (`springeye.kotlin-toolchain`, exact version). Enable it in **Settings → Plugins** before installing Kronos.
+
+Download the [0.5.0 ZIP](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-openidea-0.5.0.zip), run `setup.py` once for your trusted Kotlin 2.5.0 module and approve the bundled launcher under **Settings → Plugins → Permissions**. OpenIDEA starts it automatically when you open a Kotlin file.

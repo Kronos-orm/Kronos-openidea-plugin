@@ -34,12 +34,20 @@ cd "$work/extracted"
 unzip -q "$dist/$name.zip"
 cd "$name"
 for file in plugin/*; do unzip -p "$package" "${file#plugin/}" | cmp - "$file"; done
+python3 -I - <<'PY'
+import tomllib
+from pathlib import Path
+
+manifest = tomllib.loads(Path("plugin/plugin.toml").read_text())
+assert manifest["depends"] == [{"id": "springeye.kotlin-toolchain", "version": "=0.1.13", "optional": False}]
+assert not any(Path(name).exists() for name in ("launcher.json", "python.path", "env.sh", "env.ps1"))
+PY
 cp -R "$root/lib" .
 python3 -I setup.py "$work/module"
 source ./env.sh
 export KRONOS_LSP_BIN="$PWD/bin/kronos-openidea"
 test -x "$KRONOS_LSP_BIN"
 cd "$dist/.."
-python3 -I -B tests/lsp_smoke.py --timeout 120
+python3 -I -B tests/lsp_smoke.py --timeout 120 --gui
 cd "$dist"
 sha256sum "$name.zip" > SHA256SUMS

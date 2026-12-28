@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
 )
 
@@ -19,8 +20,15 @@ func run() error {
 	}
 	root := filepath.Dir(filepath.Dir(exe))
 	python := os.Getenv("KRONOS_PYTHON")
-	if !filepath.IsAbs(python) || !filepath.IsAbs(os.Getenv("KRONOS_PROJECT_ROOT")) {
-		return fmt.Errorf("load env.ps1 before starting OpenIDEA")
+	if python == "" {
+		path, err := os.ReadFile(filepath.Join(root, "python.path"))
+		if err != nil {
+			return err
+		}
+		python = strings.TrimRight(string(path), "\r\n")
+	}
+	if !filepath.IsAbs(python) {
+		return fmt.Errorf("invalid Python path, run setup.py again")
 	}
 	cmd := exec.Command(python, "-E", "-s", "-S", "-B", filepath.Join(root, "server", "main.py"), "--stdio")
 	cmd.Dir = root

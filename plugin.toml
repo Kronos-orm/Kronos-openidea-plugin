@@ -8,7 +8,12 @@ authors = ["Kronos ORM"]
 categories = ["frameworks"]
 license = "Apache-2.0"
 homepage = "https://github.com/Kronos-orm/Kronos-openidea-plugin"
-engines.openidea = "^1.24"
+engines.openidea = "^1.26"
+
+[[depends]]
+id = "springeye.kotlin-toolchain"
+version = "=0.1.13"
+optional = false
 
 [[contributes.languageServers]]
 name = "kronos-openidea"
@@ -16,4 +21,4 @@ languages = ["kotlin"]
 command = "kronos-openidea"
 args = ["--stdio"]
 root-markers = ["settings.gradle.kts", "settings.gradle", "build.gradle.kts", "build.gradle", "pom.xml"]
-install-hint = "Install the Kronos OpenIDEA launcher and configure one trusted Kotlin module as described in the plugin README."
+install-hint = "Run setup.py once from the Kronos 0.5.0 ZIP, then select its launcher in Settings → Plugins → Permissions."

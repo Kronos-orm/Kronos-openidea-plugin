@@ -6,4 +6,6 @@ Kronos FIR 在编辑器中标出聚合嵌套、窗口函数和标量子查询的
 
 ### 配置
 
-安装 **0.5.0** 启动器，为受信任的 Kotlin 2.5.0 模块配置同版本 Kronos 编译器插件。在 **设置 → 插件** 中允许 **process:kronos-openidea**，选择启动器文件。打开 Kotlin 文件后，在状态栏的语言服务器菜单中确认 **kronos-openidea** 正在运行。
+需要 OpenIDEA 0.1.63 或更高版本。请先在 **设置 → 插件** 安装并启用 **Kotlin Toolchain 0.1.13**（`springeye.kotlin-toolchain`），版本须完全匹配。
+
+下载 [0.5.0 安装包](https://github.com/Kronos-orm/Kronos-openidea-plugin/releases/download/0.5.0/kronos-openidea-0.5.0.zip)，为受信任的 Kotlin 2.5.0 模块运行一次 `setup.py`，在 **设置 → 插件 → 权限** 中选择并授权随包提供的启动器。打开 Kotlin 文件时，OpenIDEA 会自动启动服务。
