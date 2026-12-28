@@ -1,0 +1,12 @@
+compiler 16f389272d6bfd2a02dde9b2f5b99048de8a55ffa03877accb45ec46fba15b81 org/jetbrains/kotlin/kotlin-compiler-embeddable/2.5.0/kotlin-compiler-embeddable-2.5.0.jar
+compiler 68077e48da6fe8ebcaf03371eb7e0b0103e75256e8a37f57b60fd8e48d3e6b7a org/jetbrains/kotlin/kotlin-build-tools-api/2.5.0/kotlin-build-tools-api-2.5.0.jar
+compiler 68e7b6065b9270e64143b73156898182f9c167c4922ad921d5c1791872a52f8d org/jetbrains/kotlin/kotlin-daemon-embeddable/2.5.0/kotlin-daemon-embeddable-2.5.0.jar
+compiler 3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203 org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar
+compiler 9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5 org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar
+compiler ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478 org/jetbrains/annotations/13.0/annotations-13.0.jar
+both 6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7 org/jetbrains/kotlin/kotlin-stdlib/2.5.0/kotlin-stdlib-2.5.0.jar
+project ee44b51f8977c2f51d575299a4fc6782ab3700eba4cfc7fad548cced1543936a org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.jar
+project 9b524d1462ca895010d89be706b3963c731b7412a65569bb68b9e3d9adff1e0a com/kotlinorm/kronos-core-jvm/0.5.0/kronos-core-jvm-0.5.0.jar
+project 211308fa68a261032bb017363614703b3de4ff1b3c03591ed491d5c58a0be897 com/kotlinorm/kronos-syntax-jvm/0.5.0/kronos-syntax-jvm-0.5.0.jar
+project ab765c9368e133d98b6de21f90c629248733b1a844147d0631321e4a79d8ca75 org/jetbrains/kotlin/kotlin-reflect/2.5.0/kotlin-reflect-2.5.0.jar
+plugin 3dec5bee48aff708129d6eab986e23f58507196b8e83e65415b8887ad7d7cea1 com/kotlinorm/kronos-compiler-plugin/0.5.0/kronos-compiler-plugin-0.5.0.jar

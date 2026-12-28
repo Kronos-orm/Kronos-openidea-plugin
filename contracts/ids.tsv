@@ -1,0 +1,50 @@
+id	method	scenario
+OI-001	testProjectionAliasCompletionAndCollectionSyntax	集合投影后空选择器补全 uid 和 name
+OI-002	testProjectionTypesAndBracketSyntaxAreRecognized	方括号投影无误报，uid 为 Int?、name 为 String?
+OI-003	testTypedSelectOverloads	直接及数据库限定的双类型 select 均可用，均无替换弃用符号的操作
+OI-004	testMixedOrderingProjectionTypes	orderBy 与 orderByDesc 混用单列反向，id 为 Int?、name 为 String?
+OI-005	testFirDiagnosticIsReportedWithoutKronosEditorExtensions	不依赖 Kronos 编辑器扩展，重复输出名仅在第二个 company.id 的 id 报 ERROR
+OI-006	testJoinProjectionTypes	左连接别名 uid 为 Int?，companyName 为 String?
+OI-007	testJoinProjectionEmptySelectorCompletion	左连接空选择器含 uid、companyName，排除 id、companyId
+OI-008	testReselectedAliasTypes	筛选后重投影保留 displayName 为 String?，recordId 为 Int?
+OI-009	testIndependentProjectionAliasesDoNotLeak	独立投影只补全 key，排除 uid、id、name
+OI-010	testWindowThenCountSharingAlias	先窗口再 count，共用 metric 仍分别为 Int?、Long?
+OI-011	testCountThenWindowSharingAlias	先 count 再窗口，共用 score 仍分别为 Long?、Int?
+OI-012	testDerivedWindowAliasTypes	窗口派生表可按 rn 筛选，读取类型 Int?
+OI-013	testWindowAliasEmptySelectorCompletion	派生窗口的 where 中空选择器包含 id 和 rn
+OI-014	testScalarSubqueryAliasTypes	单列子查询 take(1) 的 companyKey 为 Int?
+OI-015	testDerivedWhereSelectedAliasCompletion	派生层 where 只补全投影 uid，排除 id、name、companyId
+OI-016	testCollectionLiteralsAcrossProjectionGroupingAndSorting	select、groupBy、orderBy 中的集合字面量和方向合法
+OI-017	testNullableAndListProjectionTypes	firstOrNull 安全调用和 toList 元素的 uid 均为 Int?
+OI-018	testGenericProjectionPropertyType	labels 保留 List<String?>? 两层可空
+OI-019	testIdentityProjectionKeepsSourceType	选择实体自身仍为 Person，可读 String? 的 name
+OI-020	testNestedAggregateHighlightsInnerCall	sum(count()) 的嵌套聚合 ERROR 落在内层 count()
+OI-021	testDerivedTableInfo	已存查询再次 select，仅后者有派生表 INFO
+OI-022	testFilteredEntityDerivedTableInfo	实体 where 后 select 有派生表 INFO
+OI-023	testQualifyWindowAlias	qualify 可筛选窗口别名 rn，id 类型为 Int?
+OI-024	testUngroupedColumnWarning	字段与聚合混用缺 GROUP BY，在 it.name 提示 WARNING
+OI-025	testWindowRequiresOverDiagnostic	缺少 over，在 rowNumber() 提示 ERROR
+OI-026	testScalarSubqueryColumnCountDiagnostic	多列标量子查询在 Company().select 提示 ERROR
+OI-027	testScalarFirstDiagnostic	标量上下文不能保证 first() 有行，在 .first() 提示 ERROR
+OI-028	testUnionColumnTypeDiagnostic	UNION 同位置类型不兼容，第二个 Company().select 提示 ERROR
+OI-029	testNullableScalarResultType	关联子查询 firstOrNull 的 companyName 为 String?
+OI-030	testFunctionProjectionRequiresAliasDiagnostic	非字段投影缺别名，在 length(it.name) 提示 ERROR
+OI-031	testScalarSubqueryRequiresLimitDiagnostic	标量子查询缺 take(1) 或 firstOrNull，在 Company().select 提示 ERROR
+OI-032	testContextAliasShadowRequiresOptInDiagnostic	输出别名遮蔽上下文字段，未显式选择时在 name.desc() 提示冲突 ERROR
+OI-033	testSameLayerWhereCannotReadWindowAlias	同层 where 的 rn 未解析，ERROR 标记 rn 引用
+OI-034	testProjectionPropertyQuickDocumentation	投影 uid 快速文档显示准确声明，若有链接须能解析
+OI-035	testWindowAliasPropertyQuickDocumentation	窗口 rn 文档显示准确声明，必须链接可解析的 KronosSelectContext_
+OI-036	testSourcePropertyQuickDocumentation	普通 Kotlin 属性快速文档非空
+OI-037	testProjectionReceiverQuickDocumentation	投影接收者快速文档可解析类型链接，无 ERROR CLASS
+OI-038	testProjectionPropertyGoToDeclaration	投影 uid 跳到可导航的 Int? 属性声明
+OI-039	testWindowAliasPropertyGoToDeclaration	窗口排序中的 rn 跳到可导航的 Int? 属性声明
+OI-040	testProjectedReceiverTypeOpensGeneratedClass	接收者类型可打开 KronosSelectResult_ 生成类，id、name 声明正确且无误报
+OI-041	testCompiledEntityProjectionTypesAndNavigation	二进制依赖实体的 uid 投影无误报，文档和声明跳转正确
+OI-042	testEditedProjectionIsReanalyzed	编辑后 uid / Person.id 替换为 label / Person.name，类型、文档、导航和补全更新，旧名消失
+OI-043	testColdProjectionHighlightingDocumentationAndNavigation	冷启动首次投影高亮无误报，uid 文档和导航立即可用
+OI-044	testNavigationSourcesFollowEditsDeletionAndRecreation	反复编辑、删除与重建后旧导航源退出分析范围，恢复 uid0 文档与导航
+OI-045	testNonphysicalPreviewsKeepPhysicalNavigationStable	非物理预览独立解析 String?，不覆盖物理 uid 导航目标和文档
+OI-046	testExternalModuleUpdateRebuildsNavigationSources	模块与全局更新释放旧关联，重建可解析链接及导航，旧源退出分析
+OI-047	testClosingIndependentProjectReleasesNavigationSources	关闭独立项目取消作用域并释放生成关联，存活项目仍能查看文档并导航
+OI-048	testTenColdProjectionsShareOneScopeInitialization	十个冷投影作用域初始化更新至多一次，uid9 文档与导航可用
+OI-049	testSharedProjectSettingsRoundTrip	共享项目配置两次规范化往返，保留插件坐标、精确匹配、启用、异常可见、三仓库及项目相对路径

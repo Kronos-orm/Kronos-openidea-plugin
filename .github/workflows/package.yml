@@ -1,0 +1,38 @@
+name: Verify and package OpenIDEA
+on:
+  push:
+    branches: [main, codex/kronos-fir-openidea]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Kronos-orm/Kronos-orm
+          ref: d36deb6f0ea6163c6bab437f3007cc83c50fe05a # v0.5.0
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            kronos-testing/ide
+            scripts
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify contracts, build observer and check installed and extracted launchers
+        run: bash scripts/package.sh
+        env:
+          KRONOS_MAIN_ROOT: ${{ github.workspace }}/upstream
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kronos-openidea
+          path: dist/
+          if-no-files-found: error

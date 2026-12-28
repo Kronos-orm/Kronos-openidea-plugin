@@ -1,0 +1,19 @@
+id = "kronos-orm.kotlin"
+name = "Kronos ORM for Kotlin"
+version = "0.5.0"
+description = "Kronos ORM projection completion, inferred Kotlin types, declaration navigation and SQL diagnostics."
+description-file = "description.md"
+icon = "icon.svg"
+authors = ["Kronos ORM"]
+categories = ["frameworks"]
+license = "Apache-2.0"
+homepage = "https://github.com/Kronos-orm/Kronos-openidea-plugin"
+engines.openidea = "^1.24"
+
+[[contributes.languageServers]]
+name = "kronos-openidea"
+languages = ["kotlin"]
+command = "kronos-openidea"
+args = ["--stdio"]
+root-markers = ["settings.gradle.kts", "settings.gradle", "build.gradle.kts", "build.gradle", "pom.xml"]
+install-hint = "Install the Kronos OpenIDEA launcher and configure one trusted Kotlin module as described in the plugin README."

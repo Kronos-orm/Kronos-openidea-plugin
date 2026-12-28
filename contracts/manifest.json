@@ -1,0 +1,1221 @@
+{
+  "schemaVersion": 1,
+  "suite": "com.kotlinorm.ide.KefsProjectionFixtureTest",
+  "purpose": "sourceContractsOnly",
+  "sources": {
+    "fixture": {
+      "path": "kronos-testing/ide/src/test/kotlin/com/kotlinorm/ide/KefsProjectionFixtureTest.kt",
+      "sha256": "5f8e195682e68e64a1db828e0836ab93524405f0470074933244529cd5029a4d",
+      "snapshot": "reference/KefsProjectionFixtureTest.kt"
+    },
+    "verifier": {
+      "path": "scripts/ide.main.kts",
+      "sha256": "d2aa230b16f011d71e44e05998519b00622b9e5ee9e9ebaa25686d366e2d7058"
+    }
+  },
+  "cases": [
+    {
+      "id": "OI-001",
+      "method": "testProjectionAliasCompletionAndCollectionSyntax",
+      "scenario": "集合投影后空选择器补全 uid 和 name",
+      "sourceLine": 123,
+      "endLine": 138,
+      "methodSha256": "de253171b84deac4644b4b4c4189c339ce5c6c5a84df731e9c7ffff5f54832f8",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-001/editor/Projection.kt",
+          "fileName": "Projection.kt",
+          "sha256": "b3d7e6a1da5c470cbad371d599fca79011b503f66c4b2ae70e177b21278aa2dc",
+          "caretOffsetUtf16": 305
+        }
+      ]
+    },
+    {
+      "id": "OI-002",
+      "method": "testProjectionTypesAndBracketSyntaxAreRecognized",
+      "scenario": "方括号投影无误报，uid 为 Int?、name 为 String?",
+      "sourceLine": 140,
+      "endLine": 158,
+      "methodSha256": "c8bff6be3031d5f7d24c10e4b02f9a3cac9e2f8f7206f541e7a5499071e7ed9e",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-002/editor/ProjectionTypes.kt",
+          "fileName": "ProjectionTypes.kt",
+          "sha256": "a5a7bd500bc24b2081f585345c9818fca1b2973741eb21a3f111778298212c6f",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-003",
+      "method": "testTypedSelectOverloads",
+      "scenario": "直接及数据库限定的双类型 select 均可用，均无替换弃用符号的操作",
+      "sourceLine": 165,
+      "endLine": 192,
+      "methodSha256": "0b856f0c42cd0c0e05e2ecc6c17e52b6e468d606d01eacd97c55480676599b90",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-003/editor/TypedSelect.kt",
+          "fileName": "TypedSelect.kt",
+          "sha256": "036d8ee381a94383d118508c7cdc8bbadf8d1036e6769d106cf07d29c8d21cf1",
+          "caretOffsetUtf16": 296
+        }
+      ]
+    },
+    {
+      "id": "OI-004",
+      "method": "testMixedOrderingProjectionTypes",
+      "scenario": "orderBy 与 orderByDesc 混用单列反向，id 为 Int?、name 为 String?",
+      "sourceLine": 195,
+      "endLine": 202,
+      "methodSha256": "8c54a5f9bb8682cfd6e372fe574ced8703c5e4b001ce2423efa08049710681a1",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-004/editor/MixedOrdering.kt",
+          "fileName": "MixedOrdering.kt",
+          "sha256": "bdee11edeff4cf74b8eb49bd8d837d4226ef24fd04de7e5572a9629dfae1342d",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-005",
+      "method": "testFirDiagnosticIsReportedWithoutKronosEditorExtensions",
+      "scenario": "不依赖 Kronos 编辑器扩展，重复输出名仅在第二个 company.id 的 id 报 ERROR",
+      "sourceLine": 204,
+      "endLine": 230,
+      "methodSha256": "3b9c85538f056e0ad6690930e8b38e67e0afb2192097979882a555f7233b7134",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-005/editor/DuplicateProjection.kt",
+          "fileName": "DuplicateProjection.kt",
+          "sha256": "298f50a06a82daecc8188306ca508c2e61cbade1c595abb49db2c945cb39809d",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-006",
+      "method": "testJoinProjectionTypes",
+      "scenario": "左连接别名 uid 为 Int?，companyName 为 String?",
+      "sourceLine": 233,
+      "endLine": 240,
+      "methodSha256": "ec8f8b8401c6da319ab4e16b5e629c1d5680ebcd09093c31332d1587665e8fa7",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-006/editor/JoinTypes.kt",
+          "fileName": "JoinTypes.kt",
+          "sha256": "c086322a9d205eb931ee6b9cf5e8199321fdc8cd68e8d5f2dd0e93c6cd751335",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-007",
+      "method": "testJoinProjectionEmptySelectorCompletion",
+      "scenario": "左连接空选择器含 uid、companyName，排除 id、companyId",
+      "sourceLine": 242,
+      "endLine": 248,
+      "methodSha256": "3220927fc4812bd917115aab05237231e4f40a979c501755358a2c6c0a771160",
+      "kind": "assertCompletion",
+      "assertions": {
+        "include": [
+          "uid",
+          "companyName"
+        ],
+        "exclude": [
+          "id",
+          "companyId"
+        ]
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-007/editor/JoinCompletion.kt",
+          "fileName": "JoinCompletion.kt",
+          "sha256": "511d11b54934a4a71e376d824fed2ab81b86a6d9c9df7aca388f74177690c8e2",
+          "caretOffsetUtf16": 1189
+        }
+      ]
+    },
+    {
+      "id": "OI-008",
+      "method": "testReselectedAliasTypes",
+      "scenario": "筛选后重投影保留 displayName 为 String?，recordId 为 Int?",
+      "sourceLine": 250,
+      "endLine": 258,
+      "methodSha256": "f53cef80bb5b9397a36e86960cf806f506ea34ff788299d717cee2c8b023d467",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-008/editor/Reselected.kt",
+          "fileName": "Reselected.kt",
+          "sha256": "ce9c4a45a9784aa5f85cb7adafb5d1ef5cf1769030ca0951a9e64c355ae770b9",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-009",
+      "method": "testIndependentProjectionAliasesDoNotLeak",
+      "scenario": "独立投影只补全 key，排除 uid、id、name",
+      "sourceLine": 260,
+      "endLine": 265,
+      "methodSha256": "75f14590fd8ce166f5045a1ddaa477367de54d3513a4927a16d2b976f6dfd5af",
+      "kind": "assertCompletion",
+      "assertions": {
+        "include": [
+          "key"
+        ],
+        "exclude": [
+          "uid",
+          "id",
+          "name"
+        ]
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-009/editor/Independent.kt",
+          "fileName": "Independent.kt",
+          "sha256": "a72cbe248e81837df35470073f9e2e51d766988abe74ee1a7164efc0e5406618",
+          "caretOffsetUtf16": 1139
+        }
+      ]
+    },
+    {
+      "id": "OI-010",
+      "method": "testWindowThenCountSharingAlias",
+      "scenario": "先窗口再 count，共用 metric 仍分别为 Int?、Long?",
+      "sourceLine": 267,
+      "endLine": 272,
+      "methodSha256": "420517bd65347a1b4c70c4e1f8645e4e7389ed86e1c336b784bc814f33a4aa91",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-010/editor/WindowThenCount.kt",
+          "fileName": "WindowThenCount.kt",
+          "sha256": "516b28219f275ec4b21adfad4e71eeedd2ba86bc8bb276f540b7ee421e2bcf04",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-011",
+      "method": "testCountThenWindowSharingAlias",
+      "scenario": "先 count 再窗口，共用 score 仍分别为 Long?、Int?",
+      "sourceLine": 274,
+      "endLine": 279,
+      "methodSha256": "9e8b850f303f3c5d716e0cacd912c6f1ef736383b55392d2277c37ee159c0132",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-011/editor/CountThenWindow.kt",
+          "fileName": "CountThenWindow.kt",
+          "sha256": "7f16b244f835d2a4b11c9dbbd46cd1934f203f048058a36df7b928e5c6b19c13",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-012",
+      "method": "testDerivedWindowAliasTypes",
+      "scenario": "窗口派生表可按 rn 筛选，读取类型 Int?",
+      "sourceLine": 281,
+      "endLine": 287,
+      "methodSha256": "220e1308039a3b6180325f8813dcd85ccf21b0fef751be1be97a1a4503d758f2",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-012/editor/WindowTypes.kt",
+          "fileName": "WindowTypes.kt",
+          "sha256": "cd61e44cba3aaf9ffcf70033d878643968b759acab1ce4770db4565d85398f07",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-013",
+      "method": "testWindowAliasEmptySelectorCompletion",
+      "scenario": "派生窗口的 where 中空选择器包含 id 和 rn",
+      "sourceLine": 289,
+      "endLine": 294,
+      "methodSha256": "b96faf1c465d98d13b4d7e27da9833e4a220dcacff561defba03e35e6189f8bc",
+      "kind": "assertCompletion",
+      "assertions": {
+        "include": [
+          "id",
+          "rn"
+        ],
+        "exclude": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-013/editor/WindowCompletion.kt",
+          "fileName": "WindowCompletion.kt",
+          "sha256": "d05e1d6072fd1822eb6ad5b4f340a24f3dd86fb5020fb2b14e43a0c5dcccdcc7",
+          "caretOffsetUtf16": 1147
+        }
+      ]
+    },
+    {
+      "id": "OI-014",
+      "method": "testScalarSubqueryAliasTypes",
+      "scenario": "单列子查询 take(1) 的 companyKey 为 Int?",
+      "sourceLine": 296,
+      "endLine": 301,
+      "methodSha256": "1124f720fc852fb0c61d68427dd70b2700d5423bdf8d96a1db4a800ad4730310",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-014/editor/ScalarSubquery.kt",
+          "fileName": "ScalarSubquery.kt",
+          "sha256": "e33dd9b1b511ceccf4f619a84fe615e90c14cdda7450ea20428c5044d18912cb",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-015",
+      "method": "testDerivedWhereSelectedAliasCompletion",
+      "scenario": "派生层 where 只补全投影 uid，排除 id、name、companyId",
+      "sourceLine": 303,
+      "endLine": 305,
+      "methodSha256": "0d4bedabbdbf3aa98502f0e9ed21fd8159552e54abb4c0d40af94fd57afb6274",
+      "kind": "assertCompletion",
+      "assertions": {
+        "include": [
+          "uid"
+        ],
+        "exclude": [
+          "id",
+          "name",
+          "companyId"
+        ]
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-015/editor/DerivedWhereCompletion.kt",
+          "fileName": "DerivedWhereCompletion.kt",
+          "sha256": "9683520d5e6c065e0a1795a2f8f2c2eda0b2ec8911d3aabba9cd48be79a623d5",
+          "caretOffsetUtf16": 929
+        }
+      ]
+    },
+    {
+      "id": "OI-016",
+      "method": "testCollectionLiteralsAcrossProjectionGroupingAndSorting",
+      "scenario": "select、groupBy、orderBy 中的集合字面量和方向合法",
+      "sourceLine": 307,
+      "endLine": 311,
+      "methodSha256": "bfe033b8395fd8d5b087e54e054c55c207ad801c8fde6851ee7264b96aac3e14",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-016/editor/Collections.kt",
+          "fileName": "Collections.kt",
+          "sha256": "785aed3463b5e1326c516eb047f1f71cac8774a8d0f82ba78a8809e98deb9c98",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-017",
+      "method": "testNullableAndListProjectionTypes",
+      "scenario": "firstOrNull 安全调用和 toList 元素的 uid 均为 Int?",
+      "sourceLine": 313,
+      "endLine": 317,
+      "methodSha256": "691db9a79f4bb266c72c08298712d5f614714a15c06d05b70013971bf5331b17",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-017/editor/Containers.kt",
+          "fileName": "Containers.kt",
+          "sha256": "95ccf95a8cd894761ebe7a5fe93233c0b5609386db4ddedebe63a7cc9958350c",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-018",
+      "method": "testGenericProjectionPropertyType",
+      "scenario": "labels 保留 List<String?>? 两层可空",
+      "sourceLine": 319,
+      "endLine": 322,
+      "methodSha256": "07fbef03006c149088054a5a353060c76a6e93e3a3d5b7da3c5f7f334af64f46",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-018/editor/GenericProperty.kt",
+          "fileName": "GenericProperty.kt",
+          "sha256": "fc878c328c78319e858b05f7c1147df036c7266185dcd512ff2cefd1641b7d30",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-019",
+      "method": "testIdentityProjectionKeepsSourceType",
+      "scenario": "选择实体自身仍为 Person，可读 String? 的 name",
+      "sourceLine": 324,
+      "endLine": 328,
+      "methodSha256": "0fa23bce19caec7c46a782d6dc5c6be867eb7b2e968e4ff79993f5269d7b518c",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-019/editor/Identity.kt",
+          "fileName": "Identity.kt",
+          "sha256": "81bbaa755c985b67153f81e940b697f0baea1e2d779325f986544695236e2c28",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-020",
+      "method": "testNestedAggregateHighlightsInnerCall",
+      "scenario": "sum(count()) 的嵌套聚合 ERROR 落在内层 count()",
+      "sourceLine": 330,
+      "endLine": 332,
+      "methodSha256": "32d8a67a25c0fd3125392d6828ca655ebc0550a0fe62002c2ff516b219e51718",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Aggregate calls cannot be nested",
+        "severity": "ERROR",
+        "overlapLast": "count()",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-020/editor/NestedAggregate.kt",
+          "fileName": "NestedAggregate.kt",
+          "sha256": "ff300f2639f4c5860814ee66e66b8e1ffe2c1a89bfa50bee23ab9021338965fc",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-021",
+      "method": "testDerivedTableInfo",
+      "scenario": "已存查询再次 select，仅后者有派生表 INFO",
+      "sourceLine": 335,
+      "endLine": 338,
+      "methodSha256": "ea8ad0630b66b86ad1915b72df51904f51426263f82cb181aa03b54e0d201866",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "This select creates a derived table",
+        "severity": "INFORMATION",
+        "overlapLast": "select",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-021/editor/DerivedTable.kt",
+          "fileName": "DerivedTable.kt",
+          "sha256": "bb0255d7a639031e3dc51f73c3a5c95e3a92eba66c3d82dd1023feca4bf5370c",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-022",
+      "method": "testFilteredEntityDerivedTableInfo",
+      "scenario": "实体 where 后 select 有派生表 INFO",
+      "sourceLine": 340,
+      "endLine": 342,
+      "methodSha256": "76601011ddda9fb00439397c04f5a79141052e14d54110e6a27c475a15cf0b33",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "This select creates a derived table",
+        "severity": "INFORMATION",
+        "overlapLast": "select",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-022/editor/FilteredEntity.kt",
+          "fileName": "FilteredEntity.kt",
+          "sha256": "9c2c026608f7112a7990763119f440acc96a851ad2efb818ac81f160c9ce3c7e",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-023",
+      "method": "testQualifyWindowAlias",
+      "scenario": "qualify 可筛选窗口别名 rn，id 类型为 Int?",
+      "sourceLine": 344,
+      "endLine": 347,
+      "methodSha256": "cd2e4094171700ae8d25e7f32dd7c5699dc48b5123c400d644a1ab9ccc3c163e",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-023/editor/QualifyWindow.kt",
+          "fileName": "QualifyWindow.kt",
+          "sha256": "54d747ea6ded7a0fe4369d5f8eee83dbc36e79debb97d3f5ae539a0c2dfb6876",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-024",
+      "method": "testUngroupedColumnWarning",
+      "scenario": "字段与聚合混用缺 GROUP BY，在 it.name 提示 WARNING",
+      "sourceLine": 349,
+      "endLine": 351,
+      "methodSha256": "462e4c20ee4ef6debffedb1f0c3ed6967426587af9c8ddd903a44f06add4504d",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Check GROUP BY",
+        "severity": "WARNING",
+        "overlapLast": "it.name",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-024/editor/UngroupedColumn.kt",
+          "fileName": "UngroupedColumn.kt",
+          "sha256": "b3ca5665448f5cdcda4ee9c9c01fdcb66abdfa430dccfa500b2647d8ae54d4ea",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-025",
+      "method": "testWindowRequiresOverDiagnostic",
+      "scenario": "缺少 over，在 rowNumber() 提示 ERROR",
+      "sourceLine": 353,
+      "endLine": 355,
+      "methodSha256": "8515edf878fc9d5cdc0000be56efcc7ea6fef3232db58f049cfc1b4de60042db",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "This window function requires .over",
+        "severity": "ERROR",
+        "overlapLast": "rowNumber()",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-025/editor/MissingOver.kt",
+          "fileName": "MissingOver.kt",
+          "sha256": "9262596752742b6413ac4f98e47ac376e9bcad3787e410ebb2df1dc304fb3da5",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-026",
+      "method": "testScalarSubqueryColumnCountDiagnostic",
+      "scenario": "多列标量子查询在 Company().select 提示 ERROR",
+      "sourceLine": 357,
+      "endLine": 362,
+      "methodSha256": "c0ca84b30fc61c8909ab4729973b5a0e5071641286f595bff3c2532d00bd166b",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Scalar subquery must select exactly one column",
+        "severity": "ERROR",
+        "overlapLast": "Company().select",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-026/editor/MultipleScalarColumns.kt",
+          "fileName": "MultipleScalarColumns.kt",
+          "sha256": "bc44acfd0725d3a4af02ef8ec962065d22a9d3cc5ebb6ae66930d3329201cfb3",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-027",
+      "method": "testScalarFirstDiagnostic",
+      "scenario": "标量上下文不能保证 first() 有行，在 .first() 提示 ERROR",
+      "sourceLine": 364,
+      "endLine": 369,
+      "methodSha256": "449b18e83bd5883935ecf6a4e7a7118ebbe05582544587269a8737effbe400fe",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Kronos first() cannot guarantee a row",
+        "severity": "ERROR",
+        "overlapLast": ".first()",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-027/editor/ScalarFirst.kt",
+          "fileName": "ScalarFirst.kt",
+          "sha256": "eb718439d8c516be25a50edfa12876bb63770a3083dd10871d2862bdd5e720e3",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-028",
+      "method": "testUnionColumnTypeDiagnostic",
+      "scenario": "UNION 同位置类型不兼容，第二个 Company().select 提示 ERROR",
+      "sourceLine": 371,
+      "endLine": 374,
+      "methodSha256": "6a4d0856af3fdd5392546bb8a5d2d6be05a04bdf447f856a9f20cdda61047db6",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "UNION columns at the same position have incompatible types",
+        "severity": "ERROR",
+        "overlapLast": "Company().select",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-028/editor/UnionTypes.kt",
+          "fileName": "UnionTypes.kt",
+          "sha256": "a143a85d7125b7643b49e4a103e32448aeaca96dfed0ff17d8253ab7f7b17c35",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-029",
+      "method": "testNullableScalarResultType",
+      "scenario": "关联子查询 firstOrNull 的 companyName 为 String?",
+      "sourceLine": 376,
+      "endLine": 382,
+      "methodSha256": "9705589638f212ee3d493804a08470088f2346823290544417dc5b8fa8223892",
+      "kind": "assertNoEditorErrors",
+      "assertions": {
+        "errors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-029/editor/NullableScalar.kt",
+          "fileName": "NullableScalar.kt",
+          "sha256": "0fa433c18c46686b2cd1e3a5d74f3e94705e7fe88846301a448dd905b06f4d9c",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-030",
+      "method": "testFunctionProjectionRequiresAliasDiagnostic",
+      "scenario": "非字段投影缺别名，在 length(it.name) 提示 ERROR",
+      "sourceLine": 384,
+      "endLine": 386,
+      "methodSha256": "8b71d065743a0a7240fccc1247b119aa98d7749038071e525dff8e37be364175",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Non-field select item must declare .alias",
+        "severity": "ERROR",
+        "overlapLast": "length(it.name)",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-030/editor/MissingAlias.kt",
+          "fileName": "MissingAlias.kt",
+          "sha256": "fe9a44066b9446ca81b1c27b64287bda949bc184463d18e98d34ca9fd5a2f60f",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-031",
+      "method": "testScalarSubqueryRequiresLimitDiagnostic",
+      "scenario": "标量子查询缺 take(1) 或 firstOrNull，在 Company().select 提示 ERROR",
+      "sourceLine": 388,
+      "endLine": 390,
+      "methodSha256": "5a53da3c59bd85c5d9089bedac1a42799057cb2e04085b68800558fb67735cef",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Scalar subquery must use take(1) or firstOrNull()",
+        "severity": "ERROR",
+        "overlapLast": "Company().select",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-031/editor/MissingLimit.kt",
+          "fileName": "MissingLimit.kt",
+          "sha256": "04eed6395e0728dfe4961b625698f3187052c11407085daa5c527150874a6bd0",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-032",
+      "method": "testContextAliasShadowRequiresOptInDiagnostic",
+      "scenario": "输出别名遮蔽上下文字段，未显式选择时在 name.desc() 提示冲突 ERROR",
+      "sourceLine": 392,
+      "endLine": 394,
+      "methodSha256": "55055e036b8775b6335f73b2a2816d55ec0ca862a8afd5d344f1ce0c29303576",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Projection output names conflict",
+        "severity": "ERROR",
+        "overlapLast": "name.desc()",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-032/editor/ContextShadow.kt",
+          "fileName": "ContextShadow.kt",
+          "sha256": "dc4c62b1b68c145614ec5aa150c6f3954f9273907face170c3cc8cb5d8ddc011",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-033",
+      "method": "testSameLayerWhereCannotReadWindowAlias",
+      "scenario": "同层 where 的 rn 未解析，ERROR 标记 rn 引用",
+      "sourceLine": 396,
+      "endLine": 400,
+      "methodSha256": "bd858b3a38b5c942ecbee96e480274443eaa93d843bcb3c57d485bb8b1d72c5e",
+      "kind": "assertEditorDiagnostic",
+      "assertions": {
+        "messageContains": "Unresolved reference 'rn'",
+        "severity": "ERROR",
+        "overlapLast": "rn == 1",
+        "occurrences": 1,
+        "otherErrors": []
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-033/editor/WindowLayer.kt",
+          "fileName": "WindowLayer.kt",
+          "sha256": "4fe8f744548bd6b1bf565ac8b9350b82f00debca1101cbc9499e679866d82585",
+          "caretOffsetUtf16": null
+        }
+      ]
+    },
+    {
+      "id": "OI-034",
+      "method": "testProjectionPropertyQuickDocumentation",
+      "scenario": "投影 uid 快速文档显示准确声明，若有链接须能解析",
+      "sourceLine": 402,
+      "endLine": 405,
+      "methodSha256": "63f6bd9ae93465016fc866e9e53b4b6dc7825d8f418b41448ea6d02c34c73e80",
+      "kind": "assertPropertyDocumentation",
+      "assertions": {
+        "property": "uid",
+        "type": "Int?"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-034/editor/PropertyDocumentation.kt",
+          "fileName": "PropertyDocumentation.kt",
+          "sha256": "8bbce2bd0e5ffe66a30bd5a662ed88c846353611d947d97e4272ea3807b109fc",
+          "caretOffsetUtf16": 1072
+        }
+      ]
+    },
+    {
+      "id": "OI-035",
+      "method": "testWindowAliasPropertyQuickDocumentation",
+      "scenario": "窗口 rn 文档显示准确声明，必须链接可解析的 KronosSelectContext_",
+      "sourceLine": 407,
+      "endLine": 411,
+      "methodSha256": "2dbf137fcc78cd5d9addcfd30be943ee6787bda9172e95f0fbfd0fbeb216cfcd",
+      "kind": "assertPropertyDocumentation",
+      "assertions": {
+        "property": "rn",
+        "type": "Int?"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-035/editor/WindowAliasDocumentation.kt",
+          "fileName": "WindowAliasDocumentation.kt",
+          "sha256": "3a75d6415f03e2a9e79ec063682de596dfbd26b13afba5899a2ae422f19b8dfb",
+          "caretOffsetUtf16": 1092
+        }
+      ]
+    },
+    {
+      "id": "OI-036",
+      "method": "testSourcePropertyQuickDocumentation",
+      "scenario": "普通 Kotlin 属性快速文档非空",
+      "sourceLine": 440,
+      "endLine": 449,
+      "methodSha256": "0167c40a005d8ffd1c7657e9cd94a26a93484ca7367ec49d85595ae766c928c2",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-036/editor/SourceDocumentation.kt",
+          "fileName": "SourceDocumentation.kt",
+          "sha256": "43b4f3e4ce66218ab270ad9be2b7477e3f7f84879bf32c5ab0f4d843f4430c0a",
+          "caretOffsetUtf16": 1025
+        }
+      ]
+    },
+    {
+      "id": "OI-037",
+      "method": "testProjectionReceiverQuickDocumentation",
+      "scenario": "投影接收者快速文档可解析类型链接，无 ERROR CLASS",
+      "sourceLine": 451,
+      "endLine": 464,
+      "methodSha256": "273114afffec346baa61707c9a7c4fdeaef7bd1c0e436ad5e2252e40025e94e4",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-037/editor/ReceiverDocumentation.kt",
+          "fileName": "ReceiverDocumentation.kt",
+          "sha256": "99f4746b9649f7a0001b3023b307cc0e52b760caadbf6f6bac305a2ad086ac30",
+          "caretOffsetUtf16": 1072
+        }
+      ]
+    },
+    {
+      "id": "OI-038",
+      "method": "testProjectionPropertyGoToDeclaration",
+      "scenario": "投影 uid 跳到可导航的 Int? 属性声明",
+      "sourceLine": 543,
+      "endLine": 546,
+      "methodSha256": "06688b216a937c2d0cee0cd4c294f95cf0b9e95c783ee161cdd73e836cbd49ab",
+      "kind": "assertDeclarationNavigation",
+      "assertions": {
+        "property": "uid",
+        "type": "Int?"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-038/editor/PropertyNavigation.kt",
+          "fileName": "PropertyNavigation.kt",
+          "sha256": "8bbce2bd0e5ffe66a30bd5a662ed88c846353611d947d97e4272ea3807b109fc",
+          "caretOffsetUtf16": 1072
+        }
+      ]
+    },
+    {
+      "id": "OI-039",
+      "method": "testWindowAliasPropertyGoToDeclaration",
+      "scenario": "窗口排序中的 rn 跳到可导航的 Int? 属性声明",
+      "sourceLine": 548,
+      "endLine": 552,
+      "methodSha256": "f626a8f507430bf9a276b70da7e9efb3830aee02a5ca913f78eb5123a8a390ff",
+      "kind": "assertDeclarationNavigation",
+      "assertions": {
+        "property": "rn",
+        "type": "Int?"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-039/editor/WindowAliasNavigation.kt",
+          "fileName": "WindowAliasNavigation.kt",
+          "sha256": "3a75d6415f03e2a9e79ec063682de596dfbd26b13afba5899a2ae422f19b8dfb",
+          "caretOffsetUtf16": 1092
+        }
+      ]
+    },
+    {
+      "id": "OI-040",
+      "method": "testProjectedReceiverTypeOpensGeneratedClass",
+      "scenario": "接收者类型可打开 KronosSelectResult_ 生成类，id、name 声明正确且无误报",
+      "sourceLine": 554,
+      "endLine": 586,
+      "methodSha256": "3945b173c7167daf4f0811b183f5cb793adf2d3c330bc31bccec5f5bf8d6cfa8",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-040/editor/ProjectionTypeNavigation.kt",
+          "fileName": "ProjectionTypeNavigation.kt",
+          "sha256": "2590b0f8ba258ea85751442f28a3b0abf137e03c629a42c3f8ad04863f4ee6e8",
+          "caretOffsetUtf16": 1059
+        }
+      ]
+    },
+    {
+      "id": "OI-041",
+      "method": "testCompiledEntityProjectionTypesAndNavigation",
+      "scenario": "二进制依赖实体的 uid 投影无误报，文档和声明跳转正确",
+      "sourceLine": 641,
+      "endLine": 667,
+      "methodSha256": "8f5c909a401e8fa4ea5cbbef988ee93a1d25d272ffaecd15bc356f429e22825e",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "compile-dependency",
+          "path": "inputs/OI-041/compile-dependency/BinaryPerson.kt",
+          "fileName": "BinaryPerson.kt",
+          "sha256": "15d1d84174e9124e0773945ecb5021b5bb7bc9bf95cb979ecb103b1626dd8c6c",
+          "caretOffsetUtf16": null
+        },
+        {
+          "role": "editor",
+          "path": "inputs/OI-041/editor/BinaryEntityProjection.kt",
+          "fileName": "BinaryEntityProjection.kt",
+          "sha256": "911cbd6403d46f9daac52cdde01447021572356686ea67891728a8dcd86a9a04",
+          "caretOffsetUtf16": 1103
+        }
+      ]
+    },
+    {
+      "id": "OI-042",
+      "method": "testEditedProjectionIsReanalyzed",
+      "scenario": "编辑后 uid / Person.id 替换为 label / Person.name，类型、文档、导航和补全更新，旧名消失",
+      "sourceLine": 715,
+      "endLine": 747,
+      "methodSha256": "83e017c1d25536cb0b9df3fb7000f3e8354e8115d4adc2538f2feb73fc014574",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-042/editor/EditedProjection.kt",
+          "fileName": "EditedProjection.kt",
+          "sha256": "b698bf3760039636ae32158a8a1d9061fe156462c4e27ab0e5d02d64205b368d",
+          "caretOffsetUtf16": 1094
+        },
+        {
+          "role": "edited",
+          "path": "inputs/OI-042/edited/EditedProjection.kt",
+          "fileName": "EditedProjection.kt",
+          "sha256": "e44cac7e4ff7f81ce6299d5fa56703c62d767c416d53f63772c57d3655a8033d",
+          "caretOffsetUtf16": 1102
+        },
+        {
+          "role": "completion",
+          "path": "inputs/OI-042/completion/EditedProjection.kt",
+          "fileName": "EditedProjection.kt",
+          "sha256": "ac931213452db8cc06cea4a33e60929a1a564bd4cd44f5ce43f7c876ae4483f2",
+          "caretOffsetUtf16": 1100
+        }
+      ]
+    },
+    {
+      "id": "OI-043",
+      "method": "testColdProjectionHighlightingDocumentationAndNavigation",
+      "scenario": "冷启动首次投影高亮无误报，uid 文档和导航立即可用",
+      "sourceLine": 749,
+      "endLine": 759,
+      "methodSha256": "f20eaa4fed3b9cdc9816ea1025534160c7e97d018836b5192b5aa9d2f6120ebc",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-043/editor/ColdProjection.kt",
+          "fileName": "ColdProjection.kt",
+          "sha256": "88d68cb2009d23fabde029f4847e8ab3a30f295bab8cc4074053ab343dfec233",
+          "caretOffsetUtf16": 1073
+        }
+      ]
+    },
+    {
+      "id": "OI-044",
+      "method": "testNavigationSourcesFollowEditsDeletionAndRecreation",
+      "scenario": "反复编辑、删除与重建后旧导航源退出分析范围，恢复 uid0 文档与导航",
+      "sourceLine": 761,
+      "endLine": 798,
+      "methodSha256": "20eb8449cd00e87fc11d1937feddc4cff7624a9724fe5d06e44f41701cb1caf6",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "edit-0",
+          "path": "inputs/OI-044/edit-0/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "86aeb77e2d37be81e2084c973a4dc9b62112050ffd4238bb46813540ad16ae12",
+          "caretOffsetUtf16": 1074
+        },
+        {
+          "role": "edit-1",
+          "path": "inputs/OI-044/edit-1/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "b3116fc8a42d0b5e3b043c5b59328c330304f1175c5344a8a9ed93fc18545db5",
+          "caretOffsetUtf16": 1074
+        },
+        {
+          "role": "edit-2",
+          "path": "inputs/OI-044/edit-2/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "09c6ce258d5a7c393e2f44036f6413e7d26ee8a8e895a1fc709b338e37a7a088",
+          "caretOffsetUtf16": 1074
+        },
+        {
+          "role": "edit-3",
+          "path": "inputs/OI-044/edit-3/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "8c012345c339774873a5ec0f72d7752a1fec89260ac87f4c5f04a9f377abe3d7",
+          "caretOffsetUtf16": 1074
+        },
+        {
+          "role": "edit-4",
+          "path": "inputs/OI-044/edit-4/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "40b8f2ea8dcef54d82fdc3f2d9591dcbfdfb3a51d5eb639652b9ed92a95aa08f",
+          "caretOffsetUtf16": 1074
+        },
+        {
+          "role": "probe-after-deletion",
+          "path": "inputs/OI-044/probe-after-deletion/navigation/Probe.kt",
+          "fileName": "navigation/Probe.kt",
+          "sha256": "ce52d36f4fa75929ca1228083e905e851a205cd3b20eb79a88f3cc3e38dafcf8",
+          "caretOffsetUtf16": null
+        },
+        {
+          "role": "recreated",
+          "path": "inputs/OI-044/recreated/navigation/Editable.kt",
+          "fileName": "navigation/Editable.kt",
+          "sha256": "86aeb77e2d37be81e2084c973a4dc9b62112050ffd4238bb46813540ad16ae12",
+          "caretOffsetUtf16": 1074
+        }
+      ]
+    },
+    {
+      "id": "OI-045",
+      "method": "testNonphysicalPreviewsKeepPhysicalNavigationStable",
+      "scenario": "非物理预览独立解析 String?，不覆盖物理 uid 导航目标和文档",
+      "sourceLine": 800,
+      "endLine": 837,
+      "methodSha256": "4873c774678359986cafcb2b140aa7d9fafceb59fc08a012877f90a60705ba30",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-045/editor/PhysicalProjection.kt",
+          "fileName": "PhysicalProjection.kt",
+          "sha256": "88d68cb2009d23fabde029f4847e8ab3a30f295bab8cc4074053ab343dfec233",
+          "caretOffsetUtf16": 1073
+        },
+        {
+          "role": "nonphysical-context",
+          "path": "inputs/OI-045/nonphysical-context/PreviewContext.kt",
+          "fileName": "PreviewContext.kt",
+          "sha256": "7a3b279133e0855a3b05aeed70e0b1e0261db0bd3595bbf28b2c2af0e117adfc",
+          "caretOffsetUtf16": null
+        },
+        {
+          "role": "preview-0",
+          "path": "inputs/OI-045/preview-0/Preview0.kt",
+          "fileName": "Preview0.kt",
+          "sha256": "58bf7a064e3da4c9781ef8a2099b99c2d60671baaefc1aafb8b54974c78f6cff",
+          "caretOffsetUtf16": 170
+        },
+        {
+          "role": "preview-1",
+          "path": "inputs/OI-045/preview-1/Preview1.kt",
+          "fileName": "Preview1.kt",
+          "sha256": "ea8e7aad8fe9477651345f5e92857e1aff5416fdfd87d419c4ebd7d047184c71",
+          "caretOffsetUtf16": 170
+        },
+        {
+          "role": "preview-2",
+          "path": "inputs/OI-045/preview-2/Preview2.kt",
+          "fileName": "Preview2.kt",
+          "sha256": "42749a8ee37610c9a433ebd704c7627559f138c2bead2386bc628b887a676558",
+          "caretOffsetUtf16": 170
+        }
+      ]
+    },
+    {
+      "id": "OI-046",
+      "method": "testExternalModuleUpdateRebuildsNavigationSources",
+      "scenario": "模块与全局更新释放旧关联，重建可解析链接及导航，旧源退出分析",
+      "sourceLine": 845,
+      "endLine": 881,
+      "methodSha256": "f053020e26383d26f2eda09915bd44c8a111d8d06937d9293a9618e3d286ac37",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-046/editor/ModuleReloadProjection.kt",
+          "fileName": "ModuleReloadProjection.kt",
+          "sha256": "88d68cb2009d23fabde029f4847e8ab3a30f295bab8cc4074053ab343dfec233",
+          "caretOffsetUtf16": 1073
+        }
+      ]
+    },
+    {
+      "id": "OI-047",
+      "method": "testClosingIndependentProjectReleasesNavigationSources",
+      "scenario": "关闭独立项目取消作用域并释放生成关联，存活项目仍能查看文档并导航",
+      "sourceLine": 884,
+      "endLine": 927,
+      "methodSha256": "3c5500c5158c3910b426f4baa56b3fed564d7cd2422858131d4ac702fd83ce76",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "independent-setup",
+          "path": "inputs/OI-047/independent-setup/PluginLoading.kt",
+          "fileName": "PluginLoading.kt",
+          "sha256": "bb9f6031c11ee73e3f803ad1288f7e507270c45dff20e565f4735281f48fa42d",
+          "caretOffsetUtf16": null
+        },
+        {
+          "role": "independent",
+          "path": "inputs/OI-047/independent/ClosingProjection.kt",
+          "fileName": "ClosingProjection.kt",
+          "sha256": "88d68cb2009d23fabde029f4847e8ab3a30f295bab8cc4074053ab343dfec233",
+          "caretOffsetUtf16": 1073
+        },
+        {
+          "role": "surviving",
+          "path": "inputs/OI-047/surviving/LiveProjectAfterClose.kt",
+          "fileName": "LiveProjectAfterClose.kt",
+          "sha256": "88d68cb2009d23fabde029f4847e8ab3a30f295bab8cc4074053ab343dfec233",
+          "caretOffsetUtf16": 1073
+        }
+      ]
+    },
+    {
+      "id": "OI-048",
+      "method": "testTenColdProjectionsShareOneScopeInitialization",
+      "scenario": "十个冷投影作用域初始化更新至多一次，uid9 文档与导航可用",
+      "sourceLine": 944,
+      "endLine": 965,
+      "methodSha256": "e34ad40173e252aa71420f346c3c4291629ec3ab6f6a01e0dcba19aabf6813fc",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": [
+        {
+          "role": "editor",
+          "path": "inputs/OI-048/editor/TenColdProjections.kt",
+          "fileName": "TenColdProjections.kt",
+          "sha256": "098be61b0855d08a33e9f3d7fac401bf603e23c1c3698f029c5da2e1e5097408",
+          "caretOffsetUtf16": 1905
+        }
+      ]
+    },
+    {
+      "id": "OI-049",
+      "method": "testSharedProjectSettingsRoundTrip",
+      "scenario": "共享项目配置两次规范化往返，保留插件坐标、精确匹配、启用、异常可见、三仓库及项目相对路径",
+      "sourceLine": 985,
+      "endLine": 1041,
+      "methodSha256": "6a0ea8d949de7c027a62bdaaab2a7d7a3bf72e4d3d5cb9ee87ecf88ab4bbd13a",
+      "kind": "hostProcedure",
+      "assertions": {
+        "source": "method"
+      },
+      "inputs": []
+    }
+  ]
+}

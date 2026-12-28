@@ -1,0 +1,23 @@
+#!/bin/sh
+# Keep stdout reserved for LSP frames. Do not source workspace files or a shell profile.
+set -eu
+if [ "$#" -ne 1 ] || [ "$1" != "--stdio" ]; then
+    echo "Usage: kronos-openidea --stdio" >&2
+    exit 2
+fi
+: "${KRONOS_PROJECT_ROOT:?Set the absolute path of one trusted Kotlin module}"
+: "${KRONOS_COMPILER_CP:?Set the Kotlin 2.5.0 compiler classpath}"
+: "${KRONOS_PLUGIN_JAR:?Set the Kronos compiler plugin JAR}"
+: "${KRONOS_OBSERVER_JAR:?Set the observer JAR}"
+: "${KRONOS_PROJECT_CP:?Set the module analysis classpath}"
+case "$KRONOS_PROJECT_ROOT" in
+    /*) ;;
+    *) echo "KRONOS_PROJECT_ROOT must be absolute" >&2; exit 2 ;;
+esac
+[ -d "$KRONOS_PROJECT_ROOT" ] || { echo "Module root does not exist" >&2; exit 2; }
+root=$(CDPATH='' cd -P "$(dirname "$0")/.." && pwd)
+# Only the installed server directory may supply local imports. Ignore PYTHONPATH,
+# user site packages and site startup hooks, and keep the installation read-only.
+cd "$root"
+python3 -I -S -B -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else "Python 3.10 or newer required")'
+exec python3 -E -s -S -B "$root/server/main.py" --stdio

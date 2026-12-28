@@ -1,0 +1,19 @@
+# Local analysis and packaging output
+/build/
+/dist/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.jar
+*.class
+*.jfr
+*.log
+
+# Local IDE settings and private environment files
+/.idea/
+/.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
